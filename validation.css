@@ -1,0 +1,10 @@
+.req { color: var(--red); }
+label code { color: var(--muted); font-size: 0.8rem; }
+
+/* Neutral until the reader has interacted, then green or red. */
+input:user-valid, textarea:user-valid { border-color: var(--green); }
+input:user-invalid, textarea:user-invalid { border-color: var(--red); background: rgb(255 107 107 / 0.08); }
+
+/* A style hook for required fields, with no class needed. */
+input:required { border-left: 3px solid var(--green); }
+input:required:user-invalid { border-left-color: var(--red); }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3. Form validation</title>
+  <link rel="stylesheet" href="forms.css">
+  <link rel="stylesheet" href="validation.css">
+</head>
+<body>
+<main>
+  <a href="index.html">&larr; Index</a>
+  <h1>3. Form validation</h1>
+  <p>Every rule here is an HTML attribute. The browser checks it and writes the error message itself. Press Check with the form empty, then fill things in wrongly and tab away.</p>
+
+  <form action="#" method="get">
+    <div class="row">
+      <label for="user">Username <span class="req" aria-hidden="true">*</span> <code>required minlength="3" maxlength="12"</code></label>
+      <input type="text" id="user" name="user" required minlength="3" maxlength="12">
+    </div>
+    <div class="row">
+      <label for="mail">Email <span class="req" aria-hidden="true">*</span> <code>type="email" required</code></label>
+      <input type="email" id="mail" name="mail" required>
+    </div>
+    <div class="row">
+      <label for="site">Website <code>type="url"</code>, optional</label>
+      <input type="url" id="site" name="site" placeholder="https://example.co.za">
+    </div>
+    <div class="row">
+      <label for="guests">Guests <code>min="1" max="12"</code></label>
+      <input type="number" id="guests" name="guests" min="1" max="12">
+    </div>
+    <div class="row">
+      <label for="code">Postal code <code>pattern="[0-9]{4}"</code></label>
+      <input type="text" id="code" name="code" pattern="[0-9]{4}" placeholder="8300" inputmode="numeric" title="Four digits, like 8300">
+    </div>
+    <div class="row">
+      <label for="bio">About you <code>minlength="10" maxlength="80"</code></label>
+      <textarea id="bio" name="bio" minlength="10" maxlength="80"></textarea>
+    </div>
+    <p class="note"><span class="req">*</span> Required</p>
+    <button type="submit">Check</button>
+  </form>
+
+  <h2>What to notice</h2>
+  <ul>
+    <li>Nothing is red when the page loads. <code>:user-invalid</code> waits until you have used a field.</li>
+    <li><code>maxlength</code> stops you typing. <code>minlength</code> only complains.</li>
+    <li>An empty optional field passes every rule. <code>minlength</code>, <code>min</code> and <code>pattern</code> only apply once something is typed. Add <code>required</code> if empty is not acceptable.</li>
+    <li>The postal code uses South Africa's four digits. The <code>title</code> text is added to the browser's own error message, so it says how to fix it.</li>
+    <li>All of this can be switched off by anyone with dev tools. It helps honest users. The server still has to check everything again.</li>
+  </ul>
+</main>
+</body>
+</html>

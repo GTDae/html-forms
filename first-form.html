@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1. Your first form</title>
+  <link rel="stylesheet" href="forms.css">
+</head>
+<body>
+<main>
+  <a href="index.html">&larr; Index</a>
+  <h1>1. Your first form</h1>
+  <p>MDN's first tutorial builds a contact form: a name, an email, a message and a button. This is that form, with the reason for each attribute in the HTML comments.</p>
+
+  <!-- action: where the data goes. method: how it travels.
+       GET puts the data in the URL (searches). POST puts it in the request body (anything private or that changes something).
+       This action points at httpbin.org, a public echo service that replies with whatever it was sent. -->
+  <form action="https://httpbin.org/post" method="post">
+    <div class="row">
+      <!-- for matches the input's id. Clicking the label then focuses the field. -->
+      <label for="name">Name</label>
+      <!-- name is the key the server receives. No name, and the field is not sent at all. -->
+      <input type="text" id="name" name="user_name">
+    </div>
+    <div class="row">
+      <label for="mail">Email</label>
+      <input type="email" id="mail" name="user_email">
+    </div>
+    <div class="row">
+      <label for="msg">Message</label>
+      <!-- textarea is not self-closing. Its default text goes between the tags, not in a value attribute. -->
+      <textarea id="msg" name="user_message"></textarea>
+    </div>
+    <!-- type="submit" sends the form. type="reset" clears it. type="button" does nothing until JavaScript says so. -->
+    <button type="submit">Send your message</button>
+  </form>
+
+  <p class="note">Submitting really does post to httpbin.org, which echoes back <code>user_name</code>, <code>user_email</code> and <code>user_message</code>. Do not type anything private.</p>
+</main>
+</body>
+</html>

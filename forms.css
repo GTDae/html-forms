@@ -1,0 +1,25 @@
+/* Shared styles. Dark GTHD colours, no Flare Amber. */
+:root { --ink: #060a0c; --panel: #0d1517; --line: #2a3b40; --text: #d7e3e0; --muted: #8aa39d; --green: #3dff8f; --red: #ff6b6b; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; background: var(--ink); color: var(--text); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; line-height: 1.6; }
+main { max-width: 46rem; margin: 0 auto; }
+h1, h2, legend { color: var(--green); }
+a { color: var(--green); }
+code { background: var(--panel); border: 1px solid var(--line); padding: 0.1em 0.35em; }
+.note { color: var(--muted); font-size: 0.9rem; }
+
+/* Form controls do not inherit the page font or colour by default. */
+input, select, textarea, button { font: inherit; color: inherit; }
+
+form { background: var(--panel); border: 1px solid var(--line); padding: 1.5rem; margin: 1rem 0 2rem; }
+fieldset { border: 1px solid var(--line); margin: 0 0 1.5rem; padding: 1rem 1.25rem; }
+.row { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem; }
+.inline { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea {
+  width: 100%; padding: 0.5rem 0.6rem; background: var(--ink); border: 1px solid var(--line); border-radius: 0;
+}
+textarea { min-height: 6rem; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--green); }
+button { padding: 0.6rem 1.5rem; background: var(--green); color: var(--ink); border: none; font-weight: bold; cursor: pointer; }
+button[type="reset"] { background: none; color: var(--text); border: 1px solid var(--line); }
